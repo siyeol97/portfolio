@@ -262,6 +262,7 @@ main {
 
 .phone-card {
   position: absolute;
+  min-width: 0;
   overflow: hidden;
   border: 1px solid rgb(184 197 187 / 0.74);
   border-radius: 8px;
@@ -883,7 +884,7 @@ main {
     width: 100%;
     height: auto;
     margin: 0;
-    aspect-ratio: 9 / 13.2;
+    aspect-ratio: 9 / 16;
   }
 
   .phone-card--secondary {
@@ -891,7 +892,7 @@ main {
     inset: auto;
     width: 100%;
     height: auto;
-    aspect-ratio: 9 / 13.2;
+    aspect-ratio: 9 / 16;
   }
 
   .system-card {
