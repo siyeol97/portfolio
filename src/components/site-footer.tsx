@@ -1,28 +1,20 @@
-import { Github } from "lucide-react";
+import { FileText, Github } from "lucide-react";
 import { links } from "@/data/portfolio";
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer" id="contact">
+    <footer className="site-footer" id="archive">
       <div className="site-footer__inner">
-        <span>Siyeol Lee · Frontend Developer</span>
-        <div className="site-header__actions">
-          <a
-            className="icon-link"
-            href={links.github}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub 열기"
-          >
+        <div>
+          <p className="site-footer__eyebrow">Archive</p>
+          <strong>Siyeol Lee · Frontend Developer</strong>
+        </div>
+        <div className="site-footer__links">
+          <a className="icon-link" href={links.github} target="_blank" rel="noreferrer" aria-label="GitHub 열기">
             <Github size={18} strokeWidth={2.4} />
           </a>
-          <a
-            className="button-link"
-            href={links.sitiAppStore}
-            target="_blank"
-            rel="noreferrer"
-          >
-            SITI App Store
+          <a className="icon-link" href={links.resume} target="_blank" rel="noreferrer" aria-label="Resume 열기">
+            <FileText size={18} strokeWidth={2.4} />
           </a>
         </div>
       </div>

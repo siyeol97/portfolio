@@ -1,4 +1,3 @@
-import { ShieldCheck } from "lucide-react";
 import type { CaseStudy } from "@/data/portfolio";
 import { FlowDiagram } from "./flow-diagram";
 
@@ -8,53 +7,61 @@ type CaseDetailPanelProps = {
 
 export function CaseDetailPanel({ caseStudy }: CaseDetailPanelProps) {
   return (
-    <article className="case-panel" id="case-detail-panel">
-      <div>
-        <h3>{caseStudy.title}</h3>
-        <p className="case-panel__subtitle">{caseStudy.subtitle}</p>
-
-        <div className="case-panel__grid">
-          <div className="case-note">
-            <strong>문제</strong>
-            <p>{caseStudy.problem}</p>
-          </div>
-          <div className="case-note">
-            <strong>왜 중요했나</strong>
-            <p>{caseStudy.why}</p>
-          </div>
-          <div className="case-note">
-            <strong>판단</strong>
-            <p>{caseStudy.judgment}</p>
-          </div>
-          <div className="case-note">
-            <strong>공개 경계</strong>
-            <p>{caseStudy.publicBoundary}</p>
-          </div>
+    <article
+      className="case-panel"
+      id="case-detail-panel"
+      role="region"
+      aria-labelledby={`case-detail-title-${caseStudy.id}`}
+    >
+      <div className="case-panel__hero">
+        <span aria-hidden="true">{caseStudy.index}</span>
+        <div>
+          <p className="case-panel__kicker">{caseStudy.tossSignal}</p>
+          <h3 id={`case-detail-title-${caseStudy.id}`}>{caseStudy.title}</h3>
+          <p className="case-panel__subtitle">{caseStudy.subtitle}</p>
         </div>
+      </div>
 
-        <div className="case-panel__section">
-          <h4>구현</h4>
-          <ul className="bullet-list">
-            {caseStudy.implementation.map((item) => (
-              <li key={item}>{item}</li>
+      <div className="case-panel__grid">
+        <div className="case-note">
+          <strong>Problem</strong>
+          <p>{caseStudy.problem}</p>
+        </div>
+        <div className="case-note">
+          <strong>Why it mattered</strong>
+          <p>{caseStudy.why}</p>
+        </div>
+        <div className="case-note case-note--wide">
+          <strong>Judgment</strong>
+          <p>{caseStudy.judgment}</p>
+        </div>
+      </div>
+
+      <div className="case-panel__columns">
+        <section className="case-panel__section">
+          <h4>Implementation</h4>
+          <ol className="number-list">
+            {caseStudy.implementation.map((item, index) => (
+              <li key={item}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                {item}
+              </li>
             ))}
-          </ul>
-        </div>
-
-        <div className="case-panel__section">
-          <h4>결과</h4>
-          <ul className="bullet-list">
+          </ol>
+        </section>
+        <section className="case-panel__section">
+          <h4>Result</h4>
+          <ul className="result-list">
             {caseStudy.result.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-        </div>
+        </section>
+      </div>
 
+      <div className="case-panel__footer">
+        <p>{caseStudy.publicBoundary}</p>
         <div className="tag-list">
-          <span className="tag">
-            <ShieldCheck size={13} strokeWidth={2.5} />
-            Public-safe
-          </span>
           {caseStudy.tags.map((tag) => (
             <span className="tag" key={tag}>
               {tag}

@@ -1,30 +1,51 @@
-import { productLanes } from "@/data/portfolio";
+import { productSurfaces, sitiProject } from "@/data/portfolio";
+import { StoreLink } from "./store-link";
 
 export function ProductMap() {
   return (
-    <section className="section" id="product">
-      <div className="section__header">
+    <section className="section indexed-section" id="siti">
+      <div className="section-index" aria-hidden="true">
+        02
+      </div>
+      <div className="section__header section__header--with-actions">
         <div>
-          <p className="eyebrow">Product Map</p>
-          <h2>한 제품을 세 개의 프론트엔드 표면으로 나눠 운영했습니다.</h2>
+          <p className="eyebrow">SITI System</p>
+          <div className="section-title-row">
+            <h2>
+              One product across user web, mobile WebView, and admin
+              operations.
+            </h2>
+            <nav className="store-link-group" aria-label="SITI 스토어 링크">
+              {sitiProject.storeLinks.map((link) => (
+                <StoreLink key={link.label} link={link} />
+              ))}
+            </nav>
+          </div>
         </div>
-        <p>
-          외부 공개용 문서이므로 내부 API 구조 대신 책임 경계와 사용자 흐름을
-          중심으로 설명합니다.
-        </p>
+        <p>{sitiProject.description}</p>
       </div>
 
-      <div className="product-map">
-        {productLanes.map((lane) => (
-          <article className="lane-card" key={lane.eyebrow}>
-            <p className="lane-card__eyebrow">{lane.eyebrow}</p>
-            <h3>{lane.title}</h3>
-            <p className="lane-card__description">{lane.description}</p>
-            <ul className="bullet-list">
-              {lane.responsibilities.map((item) => (
-                <li key={item}>{item}</li>
+      <div className="surface-grid">
+        {productSurfaces.map((surface) => (
+          <article className="surface-panel" key={surface.id}>
+            <span className="surface-panel__index" aria-hidden="true">
+              {surface.index}
+            </span>
+            <p className="surface-panel__name">{surface.name}</p>
+            <h3>{surface.role}</h3>
+            <p className="surface-panel__stack">{surface.stack}</p>
+            <p className="surface-panel__description">{surface.description}</p>
+            <ul className="number-list">
+              {surface.responsibilities.map((item, index) => (
+                <li key={item}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  {item}
+                </li>
               ))}
             </ul>
+            <strong className="surface-panel__signal">
+              {surface.tossSignal}
+            </strong>
           </article>
         ))}
       </div>

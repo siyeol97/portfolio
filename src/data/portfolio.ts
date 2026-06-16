@@ -1,19 +1,30 @@
+export type StoreLink = {
+  label: string;
+  href: string;
+  icon: "apple" | "google-play";
+};
+
 export type Metric = {
   label: string;
   value: string;
   note: string;
 };
 
-export type TossFitRow = {
-  signal: string;
-  evidence: string;
-};
-
-export type ProductLane = {
-  title: string;
-  eyebrow: string;
+export type ProductSurface = {
+  id: "user-web" | "user-app" | "admin-web";
+  index: string;
+  name: string;
+  role: string;
+  stack: string;
   description: string;
   responsibilities: string[];
+  tossSignal: string;
+};
+
+export type TossFitRow = {
+  signal: string;
+  tossRequirement: string;
+  evidence: string;
 };
 
 export type FlowStep = {
@@ -22,10 +33,12 @@ export type FlowStep = {
 };
 
 export type CaseStudy = {
-  id: "kopis" | "webview" | "admin" | "agent" | "pivot";
+  id: "kopis" | "webview" | "admin" | "pivot" | "agent";
+  index: string;
   title: string;
   subtitle: string;
   summary: string;
+  tossSignal: string;
   problem: string;
   why: string;
   judgment: string;
@@ -36,13 +49,54 @@ export type CaseStudy = {
   flow: FlowStep[];
 };
 
+export type EngineeringMethod = {
+  title: string;
+  description: string;
+  evidence: string;
+};
+
+export type AppProject = {
+  title: string;
+  subtitle: string;
+  description: string;
+  storeLinks: StoreLink[];
+  tags: string[];
+};
+
 export const links = {
   github: "https://github.com/siyeol97",
+  resume: "/resume/resume_career_modern_v7.pdf",
   sitiAppStore: "https://apps.apple.com/kr/app/id6746325816",
   sitiGooglePlay:
     "https://play.google.com/store/apps/details?id=com.remarkable.siti&pli=1",
   musicDiggingAppStore: "https://apps.apple.com/kr/app/id6759516757",
-  resume: "",
+};
+
+export const sitiProject: AppProject = {
+  title: "SITI",
+  subtitle: "공연 티켓 기록/공유 서비스",
+  description:
+    "사용자 웹, React Native WebView 앱 셸, 내부 운영 어드민을 하나의 제품 시스템으로 구축하고 운영했습니다.",
+  storeLinks: [
+    { label: "SITI App Store", href: links.sitiAppStore, icon: "apple" },
+    {
+      label: "SITI Google Play",
+      href: links.sitiGooglePlay,
+      icon: "google-play",
+    },
+  ],
+  tags: ["user-web", "user-app", "admin-web", "WebView", "Internal Product"],
+};
+
+export const musicDiggingProject: AppProject = {
+  title: "52!",
+  subtitle: "Apple Music 기반 음악 디깅 앱",
+  description:
+    "Apple 로그인, Apple Music 권한, 세로형 클립 피드, 클립 업로드, 프로필 경험을 React Native와 iOS native module, Fastify/Prisma BFF로 연결한 모바일 MVP입니다.",
+  storeLinks: [
+    { label: "52! App Store", href: links.musicDiggingAppStore, icon: "apple" },
+  ],
+  tags: ["React Native", "Apple Music", "MusicKit", "Clip Feed", "BFF"],
 };
 
 export const metrics: Metric[] = [
@@ -73,80 +127,67 @@ export const metrics: Metric[] = [
   },
 ];
 
-export const tossFitRows: TossFitRow[] = [
+export const productSurfaces: ProductSurface[] = [
   {
-    signal: "앱 내 WebView 구현",
-    evidence:
-      "React Native WebView 앱 셸에서 Safe Area, 토큰 전달, 뒤로가기, 외부 URL, 네이티브 전환을 계약 단위로 정리",
-  },
-  {
-    signal: "VOC 기반 문제 해결",
-    evidence:
-      "VOC 145건을 분류해 KOPIS 회차 불일치가 티켓 등록 실패로 이어지는 지점을 발견하고 회차 직접 생성 흐름으로 복구",
-  },
-  {
-    signal: "인터널 제품",
-    evidence:
-      "공연, 회차, 주문, 발권, 회원, 콘텐츠, 커뮤니티 정책을 관리하는 내부 운영 어드민을 0부터 구축",
-  },
-  {
-    signal: "복잡한 요구사항 추상화",
-    evidence:
-      "상태 전이, 라우트, 타입, 폼 상태, 캐시 갱신 범위, 웹/앱/어드민 책임 경계를 분리",
-  },
-  {
-    signal: "FE 개발환경 개선",
-    evidence:
-      "Jira, Lambda/SQS, EC2 runner, Codex Cloud, GitHub Actions, Slack을 연결해 작업 접수부터 draft PR 검증까지 구조화",
-  },
-];
-
-export const productLanes: ProductLane[] = [
-  {
-    eyebrow: "사용자 웹",
-    title: "티켓 등록, 티켓북, 커뮤니티 경험",
+    id: "user-web",
+    index: "01",
+    name: "user-web",
+    role: "사용자가 티켓을 등록하고 기록/공유하는 제품 표면",
+    stack: "Next.js App Router · TypeScript · MUI · Zustand · TanStack Query",
     description:
-      "Next.js 기반 사용자 화면에서 예매내역 불러오기, 직접 등록, 예매 인증, 보관함과 커뮤니티 진입 흐름을 연결했습니다.",
+      "티켓 등록, 예매내역 불러오기, 예매 인증, 티켓북, 커뮤니티, 미디어 보관함을 연결했습니다.",
     responsibilities: [
-      "티켓 등록/수정/인증 상태 흐름",
-      "KOPIS 회차 불일치 복구 UI",
-      "티켓북, 캘린더, 미디어 보관함, 커뮤니티 진입점",
-      "TanStack Query 기반 화면 갱신 범위 정리",
+      "KOPIS 회차 불일치가 등록 실패로 끝나지 않도록 회차 직접 생성 흐름 설계",
+      "티켓 등록/수정/인증 상태와 라우트 진입점을 제품 피벗 이후 구조로 재정리",
+      "티켓북, 커뮤니티, 미디어 보관함 진입과 TanStack Query 갱신 범위 정리",
+      "ReactNativeWebView bridge 호출부와 native route 책임 경계 관리",
     ],
+    tossSignal: "토스앱 내 웹뷰 서비스와 모바일 웹 제품 표면",
   },
   {
-    eyebrow: "React Native 앱 셸",
-    title: "웹 기능을 앱 경험으로 감싸는 WebView 레이어",
+    id: "user-app",
+    index: "02",
+    name: "user-app",
+    role: "웹 기능을 앱 경험으로 안정화하는 React Native WebView shell",
+    stack: "Expo · React Native · Expo Router · React Native WebView · Firebase",
     description:
-      "WebView 기반 서비스를 앱스토어와 플레이스토어에 배포 가능한 앱 경험으로 만들기 위해 네이티브 상태와 웹 상태의 책임을 분리했습니다.",
+      "WebView message, token pass, Safe Area, foreground 복귀, Android back, 외부 URL fallback을 웹-앱 계약으로 관리했습니다.",
     responsibilities: [
-      "WebView message bridge와 native route",
-      "Safe Area, token pass, foreground 복귀",
-      "Android 뒤로가기와 외부 URL fallback",
-      "앱 배포, QA, 플랫폼별 이슈 대응",
+      "LCWebView와 message handler를 중심으로 웹/앱 이벤트 계약 관리",
+      "token pass, foreground, Safe Area, system UI theme 전달 흐름 정리",
+      "Android hardware back, external URL, native route fallback 처리",
+      "예매처 WebView DOM readiness와 NOL Ticket popup 분기처럼 플랫폼별 이슈 대응",
     ],
+    tossSignal: "네이티브 앱처럼 업데이트되는 앱 내 WebView 서비스",
   },
   {
-    eyebrow: "내부 운영 어드민",
-    title: "정책 변경을 사용자 화면에 안전하게 반영하는 도구",
+    id: "admin-web",
+    index: "03",
+    name: "admin-web",
+    role: "사용자 서비스 정책을 반영하는 데스크톱 운영 제품",
+    stack:
+      "Next.js 14 App Router · TypeScript · MUI · Emotion · React Hook Form · TanStack Query",
     description:
-      "운영자가 개발자 의존 없이 공연/회차/콘텐츠/회원 정책을 조정하고, 저장 직후 사용자 화면과 관리 화면이 일관되게 갱신되도록 설계했습니다.",
+      "공연/회차, 좌석/가격/할인, 주문/발권, 회원/신고, 공지/이벤트/배너/매거진/커뮤니티 채널을 관리하는 내부 운영 도구를 구축했습니다.",
     responsibilities: [
-      "공연/회차, 주문/발권, 회원/신고 관리",
-      "공지, 이벤트, 배너, 매거진, 커뮤니티 채널 관리",
-      "폼, 테이블, 상태 태그, 검색/필터 공통화",
-      "Server Actions와 revalidatePath 기반 갱신",
+      "공연/회차/좌석/가격/할인 정책 입력과 검증 흐름 구현",
+      "주문/발권, 회원/신고, 콘텐츠 운영 도구의 목록/상세/필터 패턴 정리",
+      "Server Actions, revalidatePath, TanStack Query 갱신 범위 분리",
+      "운영자가 개발자 의존 없이 사용자 화면 정책을 안전하게 반영하도록 설계",
     ],
+    tossSignal: "B2B/데스크톱 서비스와 Internal Product 경험",
   },
 ];
 
 export const caseStudies: CaseStudy[] = [
   {
     id: "kopis",
+    index: "01",
     title: "KOPIS 회차 불일치 해결",
     subtitle: "VOC에서 등록 실패 원인을 찾고, 복구 가능한 티켓 등록 흐름으로 전환",
     summary:
       "공공 공연 데이터에 회차가 없거나 시간이 다른 문제를 사용자가 직접 복구할 수 있는 흐름으로 바꿨습니다.",
+    tossSignal: "고객 보이스 기반 제품 완성도 개선",
     problem:
       "사용자는 공연을 찾았지만 회차가 없거나 시간이 달라 티켓 등록을 완료하지 못했습니다.",
     why:
@@ -176,10 +217,12 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "webview",
+    index: "02",
     title: "React Native WebView 앱 셸",
     subtitle: "웹 화면을 네이티브 앱 경험으로 안정화",
     summary:
       "WebView, 네이티브 라우트, Safe Area, 토큰 전달, 뒤로가기 처리를 기능이 아니라 계약 단위로 관리했습니다.",
+    tossSignal: "토스앱 내 WebView 서비스 구현",
     problem:
       "WebView 기반 앱에서 웹과 앱이 화면 상태를 다르게 해석하면 탭 전환, 뒤로가기, 세션, 외부 URL 문제가 플랫폼별로 반복됩니다.",
     why:
@@ -208,10 +251,12 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "admin",
+    index: "03",
     title: "내부 운영 어드민",
     subtitle: "정책 변경이 사용자 화면에 안전하게 반영되는 운영 제품",
     summary:
       "단순 CRUD가 아니라 사용자 서비스 정책을 조정하는 인터널 제품으로 내부 운영 어드민을 설계했습니다.",
+    tossSignal: "데스크톱/Internal Product 구축",
     problem:
       "공연, 회차, 주문, 발권, 회원, 콘텐츠, 커뮤니티 정책이 늘어나면서 운영자가 개발자 의존 없이 관리할 수 있는 도구가 필요했습니다.",
     why:
@@ -239,43 +284,13 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    id: "agent",
-    title: "FE Agent 작업 환경",
-    subtitle: "Jira 티켓을 검증 가능한 draft PR 흐름으로 전환",
-    summary:
-      "Jira, Lambda/SQS, EC2 runner, Codex Cloud, GitHub Actions, Slack을 연결해 프론트엔드 작업 흐름을 통제 가능하게 만들었습니다.",
-    problem:
-      "소규모 팀에서 Jira 티켓, Slack 요청, VOC, 웹/앱/어드민 변경이 섞이면 영향 범위 판정과 검증 기준 관리가 병목이 됩니다.",
-    why:
-      "AI가 코드를 바로 수정하는 구조는 WebView-네이티브 연동, API 계약, 운영 정책 변경에서 오히려 리스크가 커질 수 있습니다.",
-    judgment:
-      "자동 구현보다 먼저 작업 접수, 영향 범위 판정, 보류 사유, 검증 기준, draft PR, 리뷰/알림 기록을 남기는 흐름이 필요하다고 판단했습니다.",
-    implementation: [
-      "Jira Automation, API Gateway/Lambda, SQS, EC2 trusted runner, Codex Cloud를 연결",
-      "기준 레포, 영향 레포, 실행 순서, 구현 가능 여부, 보류 사유, 검증 기준을 먼저 기록",
-      "구현 승인 label이 있는 low-risk 작업만 repo별 구현 task와 draft PR로 연결",
-      "GitHub Actions validation과 Jira/Slack/PR 알림 흐름 연결",
-    ],
-    result: [
-      "2026.05.10 이후 회차/티켓 정책 등 비즈니스 로직 티켓 10건에 적용",
-      "운영 배포까지 추적하며 영향 판정, draft PR, 리뷰/알림 기록을 남기는 방식으로 운영",
-    ],
-    publicBoundary:
-      "AWS 리소스의 민감한 설정, 토큰, private runner 세부값은 공개하지 않고 작업 제어 흐름만 설명합니다.",
-    tags: ["Jira", "Lambda/SQS", "EC2 Runner", "Codex Cloud", "GitHub Actions"],
-    flow: [
-      { label: "Jira", detail: "티켓 상태와 label" },
-      { label: "Queue", detail: "Lambda/SQS로 작업 접수" },
-      { label: "Runner", detail: "영향 범위와 보류 기준 판정" },
-      { label: "PR", detail: "draft PR, Actions, Slack 알림" },
-    ],
-  },
-  {
     id: "pivot",
+    index: "04",
     title: "제품 피벗 대응",
     subtitle: "예매 중심 제품을 기록/공유 중심 서비스로 재구성",
     summary:
       "기존 구현을 버리지 않고 라우트, 진입점, 상태 전이, 웹/앱/어드민 책임 범위를 다시 정리했습니다.",
+    tossSignal: "성숙한 서비스로 성장시키는 제품 구조 재설계",
     problem:
       "2025.03~2025.11 티켓 예매 중심 1차 개발 후, 제품 방향이 티켓북/커뮤니티/미디어 보관함 중심으로 전면 개편되었습니다.",
     why:
@@ -302,12 +317,100 @@ export const caseStudies: CaseStudy[] = [
       { label: "운영", detail: "VOC 기반 기능 개선" },
     ],
   },
+  {
+    id: "agent",
+    index: "05",
+    title: "FE Agent 작업 환경",
+    subtitle: "Jira 티켓을 검증 가능한 draft PR 흐름으로 전환",
+    summary:
+      "Jira, Lambda/SQS, EC2 runner, Codex Cloud, GitHub Actions, Slack을 연결해 프론트엔드 작업 흐름을 통제 가능하게 만들었습니다.",
+    tossSignal: "프론트엔드 개발환경과 검증 흐름 개선",
+    problem:
+      "소규모 팀에서 Jira 티켓, Slack 요청, VOC, 웹/앱/어드민 변경이 섞이면 영향 범위 판정과 검증 기준 관리가 병목이 됩니다.",
+    why:
+      "AI가 코드를 바로 수정하는 구조는 WebView-네이티브 연동, API 계약, 운영 정책 변경에서 오히려 리스크가 커질 수 있습니다.",
+    judgment:
+      "자동 구현보다 먼저 작업 접수, 영향 범위 판정, 보류 사유, 검증 기준, draft PR, 리뷰/알림 기록을 남기는 흐름이 필요하다고 판단했습니다.",
+    implementation: [
+      "Jira Automation, API Gateway/Lambda, SQS, EC2 trusted runner, Codex Cloud를 연결",
+      "기준 레포, 영향 레포, 실행 순서, 구현 가능 여부, 보류 사유, 검증 기준을 먼저 기록",
+      "구현 승인 label이 있는 low-risk 작업만 repo별 구현 task와 draft PR로 연결",
+      "GitHub Actions validation과 Jira/Slack/PR 알림 흐름 연결",
+    ],
+    result: [
+      "2026.05.10 이후 회차/티켓 정책 등 비즈니스 로직 티켓 10건에 적용",
+      "운영 배포까지 추적하며 영향 판정, draft PR, 리뷰/알림 기록을 남기는 방식으로 운영",
+    ],
+    publicBoundary:
+      "AWS 리소스의 민감한 설정, 토큰, private runner 세부값은 공개하지 않고 작업 제어 흐름만 설명합니다.",
+    tags: ["Jira", "Lambda/SQS", "EC2 Runner", "Codex Cloud", "GitHub Actions"],
+    flow: [
+      { label: "Jira", detail: "티켓 상태와 label" },
+      { label: "Queue", detail: "Lambda/SQS로 작업 접수" },
+      { label: "Runner", detail: "영향 범위와 보류 기준 판정" },
+      { label: "PR", detail: "draft PR, Actions, Slack 알림" },
+    ],
+  },
 ];
 
-export const supportingProject = {
-  title: "52!",
-  subtitle: "음악 디깅 앱",
-  description:
-    "프로덕트 디자이너와 2인으로 만든 App Store 출시 사이드 프로젝트입니다. SITI가 제품 운영과 복잡도 증명의 중심이라면, 52!는 빠른 제품화와 모바일 출시 경험을 보조로 보여줍니다.",
-  tags: ["App Store", "2인 개발", "Music Digging", "Mobile Product"],
-};
+export const tossFitRows: TossFitRow[] = [
+  {
+    signal: "앱 내 WebView 구현",
+    tossRequirement: "토스앱 내 다양한 서비스를 웹뷰로 구현",
+    evidence:
+      "user-app의 LCWebView, message handler, token pass, Safe Area, Android back, external URL fallback을 user-web bridge와 계약 단위로 관리했습니다.",
+  },
+  {
+    signal: "데스크톱/Internal Product",
+    tossRequirement: "고객사, 제휴사, 임직원이 사용하는 데스크톱 서비스",
+    evidence:
+      "admin-web에서 공연/회차/좌석/가격/할인, 주문/발권, 회원/신고, 콘텐츠/커뮤니티 정책을 관리하는 내부 운영 제품을 구축했습니다.",
+  },
+  {
+    signal: "복잡한 요구사항 추상화",
+    tossRequirement: "복잡하고 어려운 요구사항을 단순한 문제로 추상화",
+    evidence:
+      "KOPIS 외부 데이터 불일치, 수동 생성 회차, 예매내역 인증, 관리자 출처 정책을 회차 식별 기준과 복구 흐름으로 분리했습니다.",
+  },
+  {
+    signal: "주도적 문제 발견",
+    tossRequirement: "주도적으로 문제를 발견하고 분석해 솔루션 제안",
+    evidence:
+      "VOC 145건을 분류해 티켓 등록 실패 원인을 찾고, 문의 중심 대응을 사용자 직접 복구 흐름으로 전환했습니다.",
+  },
+  {
+    signal: "FE 개발환경 개선",
+    tossRequirement: "최고의 사용감을 위한 프론트엔드 개발환경 개선",
+    evidence:
+      "Jira, Lambda/SQS, EC2 runner, Codex Cloud, GitHub Actions, Slack을 연결해 영향 범위 판정, 승인, 검증, draft PR 흐름을 통제했습니다.",
+  },
+  {
+    signal: "React/TypeScript/Next.js",
+    tossRequirement: "React, TypeScript, Next.js 기반 프론트엔드 개발",
+    evidence:
+      "user-web은 Next.js 15/React 19, admin-web은 Next.js 14/React 18 기반으로 운영되며 TypeScript DTO와 상태 모델을 중심으로 구현했습니다.",
+  },
+];
+
+export const engineeringMethods: EngineeringMethod[] = [
+  {
+    title: "Product correctness",
+    description: "사용자가 실패에서 복구할 수 있는 상태와 라우트를 먼저 설계합니다.",
+    evidence: "KOPIS 회차 직접 생성, 예매내역 인증 재선택, 티켓 등록 폼 상태 반영",
+  },
+  {
+    title: "Operational clarity",
+    description: "운영 정책이 사용자 화면에 반영되는 범위와 갱신 기준을 분리합니다.",
+    evidence: "admin-web의 공연/회차/콘텐츠 정책 관리, revalidatePath, Query cache",
+  },
+  {
+    title: "Mobile boundary",
+    description: "웹과 앱이 공유할 상태와 앱 전용 상태를 명시적인 bridge 계약으로 나눕니다.",
+    evidence: "LCWebView, native route, token pass, Safe Area, Android back",
+  },
+  {
+    title: "Quality loop",
+    description: "작업 접수부터 검증, 리뷰, 알림까지 추적 가능한 흐름으로 관리합니다.",
+    evidence: "Sentry, GitHub Actions, Jira, Slack, draft PR 중심 FE Agent workflow",
+  },
+];

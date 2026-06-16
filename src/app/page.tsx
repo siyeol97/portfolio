@@ -1,4 +1,6 @@
 import { CaseStudio } from "@/components/case-studio";
+import { DarkTransition } from "@/components/dark-transition";
+import { EngineeringSystemSection } from "@/components/engineering-system-section";
 import { HeroSection } from "@/components/hero-section";
 import { MetricStrip } from "@/components/metric-strip";
 import { ProductMap } from "@/components/product-map";
@@ -14,10 +16,12 @@ export default function HomePage() {
       <main>
         <HeroSection />
         <MetricStrip />
-        <TossFitMatrix />
         <ProductMap />
         <CaseStudio />
+        <TossFitMatrix />
+        <DarkTransition />
         <SupportingProject />
+        <EngineeringSystemSection />
       </main>
       <SiteFooter />
     </>

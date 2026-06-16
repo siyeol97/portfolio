@@ -1,11 +1,12 @@
-import { ExternalLink, Github } from "lucide-react";
+import { Github } from "lucide-react";
 import { links } from "@/data/portfolio";
 
 const navItems = [
-  { href: "#fit", label: "적합도" },
-  { href: "#product", label: "제품 구조" },
-  { href: "#cases", label: "대표 사례" },
-  { href: "#side", label: "52!" },
+  { href: "#siti", label: "SITI" },
+  { href: "#cases", label: "Cases" },
+  { href: "#fit", label: "Toss Fit" },
+  { href: "#music-digging", label: "52!" },
+  { href: "#archive", label: "Archive" },
 ];
 
 export function SiteHeader() {
@@ -34,15 +35,6 @@ export function SiteHeader() {
             aria-label="GitHub 열기"
           >
             <Github size={18} strokeWidth={2.4} />
-          </a>
-          <a
-            className="button-link"
-            href={links.sitiAppStore}
-            target="_blank"
-            rel="noreferrer"
-          >
-            SITI 보기
-            <ExternalLink size={15} strokeWidth={2.5} />
           </a>
         </div>
       </div>

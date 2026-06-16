@@ -13,41 +13,53 @@ export function CaseStudio() {
     caseStudies.find((caseStudy) => caseStudy.id === activeId) ?? caseStudies[0];
 
   return (
-    <section className="section" id="cases">
+    <section className="section indexed-section" id="cases">
+      <div className="section-index" aria-hidden="true">
+        03
+      </div>
       <div className="section__header">
         <div>
-          <p className="eyebrow">Case Studio</p>
-          <h2>대표 사례를 한 페이지 안에서 깊게 확인할 수 있게 했습니다.</h2>
+          <p className="eyebrow">SITI Case Index</p>
+          <h2>문제, 판단, 구현, 결과가 면접 질문으로 바로 이어지게 구성합니다.</h2>
         </div>
         <p>
-          클릭 시 페이지 이동 없이 문제, 판단, 구현, 결과, 공개 가능 범위를
-          펼쳐 봅니다.
+          케이스는 토스 공고의 고객 보이스, WebView, Internal Product, 개발환경
+          개선 요구사항에 맞춰 정렬했습니다.
         </p>
       </div>
-
-      <div className="case-grid">
-        {caseStudies.map((caseStudy, index) => (
-          <CaseCard
-            key={caseStudy.id}
-            caseStudy={caseStudy}
-            index={index}
-            active={caseStudy.id === activeId}
-            onSelect={() => setActiveId(caseStudy.id)}
-          />
-        ))}
-      </div>
-
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeCase.id}
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
-          transition={{ duration: 0.22, ease: "easeOut" }}
+      <div className="case-index-layout">
+        <div
+          className="case-index-list"
+          role="group"
+          aria-label="대표 사례 선택"
         >
-          <CaseDetailPanel caseStudy={activeCase} />
-        </motion.div>
-      </AnimatePresence>
+          {caseStudies.map((caseStudy) => (
+            <CaseCard
+              key={caseStudy.id}
+              caseStudy={caseStudy}
+              active={caseStudy.id === activeId}
+              onSelect={() => setActiveId(caseStudy.id)}
+            />
+          ))}
+        </div>
+        <div className="case-index-stage">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeCase.id}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={shouldReduceMotion ? undefined : { opacity: 0, y: -10 }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : { duration: 0.24, ease: "easeOut" }
+              }
+            >
+              <CaseDetailPanel caseStudy={activeCase} />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
     </section>
   );
 }
