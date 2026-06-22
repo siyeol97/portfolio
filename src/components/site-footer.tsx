@@ -7,7 +7,7 @@ export function SiteFooter() {
       <div className="site-footer__inner">
         <div>
           <p className="site-footer__eyebrow">Archive</p>
-          <strong>Siyeol Lee · Frontend Developer</strong>
+          <strong>Name Placeholder · Role Placeholder</strong>
         </div>
         <div className="site-footer__links">
           <a className="icon-link" href={links.github} target="_blank" rel="noreferrer" aria-label="GitHub 열기">

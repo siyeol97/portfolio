@@ -2,10 +2,10 @@ import { Github } from "lucide-react";
 import { links } from "@/data/portfolio";
 
 const navItems = [
-  { href: "#siti", label: "SITI" },
+  { href: "#siti", label: "Product" },
   { href: "#cases", label: "Cases" },
-  { href: "#fit", label: "Toss Fit" },
-  { href: "#music-digging", label: "52!" },
+  { href: "#fit", label: "Fit" },
+  { href: "#music-digging", label: "Side" },
   { href: "#archive", label: "Archive" },
 ];
 
@@ -14,8 +14,8 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="site-header__inner">
         <a className="site-header__brand" href="#top" aria-label="맨 위로 이동">
-          <span className="site-header__name">Siyeol Lee</span>
-          <span className="site-header__role">Frontend Developer</span>
+          <span className="site-header__name">Name Placeholder</span>
+          <span className="site-header__role">Role Placeholder</span>
         </a>
 
         <nav className="site-header__nav" aria-label="페이지 섹션">

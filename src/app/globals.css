@@ -1,5 +1,5 @@
 :root {
-  --font-sans: var(--font-pretendard), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: var(--font-pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
   --bg: #efeee9;
   --surface: #f7f6f1;
   --surface-strong: #ffffff;
@@ -27,6 +27,7 @@ html {
 
 body {
   margin: 0;
+  min-width: 320px;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);

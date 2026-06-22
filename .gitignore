@@ -17,6 +17,10 @@ out
 tsconfig.tsbuildinfo
 *.local
 
+# Local agent planning/context
+AGENTS.md
+docs/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

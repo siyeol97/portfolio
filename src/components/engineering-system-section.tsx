@@ -8,12 +8,12 @@ export function EngineeringSystemSection() {
       </div>
       <div className="section__header">
         <div>
-          <p className="eyebrow">Engineering System</p>
-          <h2>기능보다 먼저 경계, 검증, 운영 흐름을 정리합니다.</h2>
+          <p className="eyebrow">Engineering System Placeholder</p>
+          <h2>프론트엔드 작업 원칙과 검증 방식을 보여주는 제목 Placeholder입니다.</h2>
         </div>
         <p>
-          토스 공고의 WebView, Internal Product, 개발환경 개선 요구사항과 직접
-          연결되는 작업 방식입니다.
+          제품 구현을 어떤 기준으로 설계하고 검증했는지 정리할 설명 문구
+          Placeholder입니다.
         </p>
       </div>
       <div className="method-grid">

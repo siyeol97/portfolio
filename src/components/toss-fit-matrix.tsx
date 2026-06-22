@@ -6,12 +6,12 @@ export function TossFitMatrix() {
       <div className="section-index" aria-hidden="true">04</div>
       <div className="section__header">
         <div>
-          <p className="eyebrow">Toss Fit Matrix</p>
-          <h2>공고의 요구사항을 SITI의 실제 운영 경험으로 연결합니다.</h2>
+          <p className="eyebrow">Job Fit Matrix Placeholder</p>
+          <h2>지원 공고의 요구사항과 프로젝트 경험을 연결하는 제목 Placeholder입니다.</h2>
         </div>
         <p>
-          웹뷰, 데스크톱 서비스, Internal Product, 복잡도 추상화, 개발환경
-          개선을 별도 근거로 분리했습니다.
+          공고에서 요구하는 역량을 어떤 프로젝트 근거로 보여줄지 정리하는 설명
+          문구 Placeholder입니다.
         </p>
       </div>
 

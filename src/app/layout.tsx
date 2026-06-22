@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
+import MuiProvider from "@/components/providers/MuiProvider";
 import "./globals.css";
 
 const pretendard = localFont({
@@ -10,13 +11,13 @@ const pretendard = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Siyeol Lee | Frontend Portfolio",
+  title: "이름 Placeholder | 프론트엔드 포트폴리오",
   description:
-    "SITI 사용자 웹, React Native WebView 앱 셸, 내부 운영 어드민을 0부터 구축한 Frontend Developer 포트폴리오",
+    "지원 포지션, 핵심 프로젝트, 문제 해결 방식을 요약하는 메타 설명 Placeholder",
   openGraph: {
-    title: "Siyeol Lee | Frontend Portfolio",
+    title: "이름 Placeholder | 프론트엔드 포트폴리오",
     description:
-      "SITI 0 to 1, WebView 앱 경험, 내부 운영 어드민, VOC 기반 문제 해결, FE Agent 작업 환경",
+      "대표 프로젝트와 검증 가능한 프론트엔드 경험을 소개하는 Open Graph 설명 Placeholder",
     type: "website",
   },
 };
@@ -27,10 +28,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className={pretendard.variable}>
-      <body>
-        {children}
-        <Analytics />
+    <html lang="ko" className={pretendard.variable} suppressHydrationWarning>
+      <body suppressHydrationWarning>
+        {/* Design system provider */}
+        <MuiProvider>
+          {children}
+          {/* Vercel analytics */}
+          <Analytics />
+        </MuiProvider>
       </body>
     </html>
   );

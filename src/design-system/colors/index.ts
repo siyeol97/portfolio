@@ -1,0 +1,10 @@
+export { default as common } from "./common";
+export { default as neutral } from "./neutral";
+export { default as flare } from "./flare";
+export { default as red } from "./red";
+export { default as orange } from "./orange";
+export { default as green } from "./green";
+export { default as lightBlue } from "./light-blue";
+export { default as blue } from "./blue";
+export { default as opacity } from "./opacity";
+export { default as cherryPink } from "./cherry-pink";

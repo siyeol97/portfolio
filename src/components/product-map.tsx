@@ -9,11 +9,11 @@ export function ProductMap() {
       </div>
       <div className="section__header section__header--with-actions">
         <div>
-          <p className="eyebrow">SITI System</p>
+          <p className="eyebrow">Product System Placeholder</p>
           <div className="section-title-row">
             <h2>
-              One product across user web, mobile WebView, and admin
-              operations.
+              대표 제품을 user-web, user-app, admin-web 관점으로 나누어
+              설명하는 제목 Placeholder입니다.
             </h2>
             <nav className="store-link-group" aria-label="SITI 스토어 링크">
               {sitiProject.storeLinks.map((link) => (

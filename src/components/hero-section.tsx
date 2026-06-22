@@ -28,9 +28,9 @@ export function HeroSection() {
           shouldReduceMotion ? { duration: 0 } : { duration: 0.46, delay: 0.08 }
         }
       >
-        <p>LEE SI YEOL</p>
-        <p>FRONTEND DEVELOPER</p>
-        <p>2025-2026</p>
+        <p>NAME PLACEHOLDER</p>
+        <p>ROLE PLACEHOLDER</p>
+        <p>YEAR RANGE</p>
       </motion.div>
 
       <motion.div
@@ -41,18 +41,18 @@ export function HeroSection() {
           shouldReduceMotion ? { duration: 0 } : { duration: 0.46, delay: 0.14 }
         }
       >
-        <p className="eyebrow">SITI · WebView · Internal Product</p>
+        <p className="eyebrow">MAIN PRODUCT · WEBVIEW · INTERNAL PRODUCT</p>
         <h2>
-          Frontend developer who built SITI across user web, mobile WebView,
-          and internal operations.
+          대표 프로젝트의 문제 해결 관점과 프론트엔드 역할을 압축해 보여주는
+          헤드라인 Placeholder입니다.
         </h2>
         <p>
-          사용자 제품, 앱 셸, 운영 도구를 하나의 프론트엔드 시스템으로 설계하고
-          운영했습니다.
+          제품 범위, 본인 역할, 검증 방식, 지원 포지션과의 연결점을 2~3줄로
+          정리할 소개 문구 Placeholder입니다.
         </p>
       </motion.div>
 
-      <div className="cover__label">PRODUCT SYSTEMS</div>
+      <div className="cover__label">PORTFOLIO PLACEHOLDER</div>
     </section>
   );
 }

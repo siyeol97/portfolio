@@ -4,7 +4,7 @@ export function MetricStrip() {
   return (
     <section className="metric-strip" aria-labelledby="siti-operating-signals">
       <h2 className="metric-strip__label" id="siti-operating-signals">
-        SITI Operating Signals
+        Operating Signals Placeholder
       </h2>
       <div className="metric-strip__items">
         {metrics.map((metric) => (

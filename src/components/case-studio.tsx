@@ -19,12 +19,12 @@ export function CaseStudio() {
       </div>
       <div className="section__header">
         <div>
-          <p className="eyebrow">SITI Case Index</p>
-          <h2>문제, 판단, 구현, 결과가 면접 질문으로 바로 이어지게 구성합니다.</h2>
+          <p className="eyebrow">Case Index Placeholder</p>
+          <h2>Problem, 판단, 구현, 결과, 검증 흐름을 보여주는 제목 Placeholder입니다.</h2>
         </div>
         <p>
-          케이스는 토스 공고의 고객 보이스, WebView, Internal Product, 개발환경
-          개선 요구사항에 맞춰 정렬했습니다.
+          대표 사례를 어떤 기준으로 고르고 어떤 면접 질문에 대응하게 만들지
+          설명하는 문구 Placeholder입니다.
         </p>
       </div>
       <div className="case-index-layout">
