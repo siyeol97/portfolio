@@ -1,4 +1,5 @@
 import "@mui/material/styles";
+import type {} from "@mui/material/themeCssVarsAugmentation";
 
 interface TypeStatic {
   black: string;

@@ -1,6 +1,6 @@
-# Siyeol Lee Frontend Portfolio
+# Frontend Portfolio
 
-Toss Frontend Developer 지원용 포트폴리오 웹사이트입니다.
+제품 문제 해결 방식과 프론트엔드 구현 경험을 정리하는 포트폴리오 웹사이트입니다.
 
 ## Stack
 
@@ -8,7 +8,8 @@ Toss Frontend Developer 지원용 포트폴리오 웹사이트입니다.
 - TypeScript
 - React
 - motion/react
-- CSS Modules and global CSS tokens
+- MUI
+- Emotion
 - Vercel
 
 ## Commands

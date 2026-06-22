@@ -4,6 +4,12 @@ export type StoreLink = {
   icon: "apple" | "google-play";
 };
 
+export type ProfileLink = {
+  label: string;
+  href: string;
+  kind: "github" | "resume" | "contact";
+};
+
 export type Metric = {
   label: string;
   value: string;
@@ -18,13 +24,7 @@ export type ProductSurface = {
   stack: string;
   description: string;
   responsibilities: string[];
-  tossSignal: string;
-};
-
-export type TossFitRow = {
-  signal: string;
-  tossRequirement: string;
-  evidence: string;
+  targetSignal: string;
 };
 
 export type FlowStep = {
@@ -33,26 +33,42 @@ export type FlowStep = {
 };
 
 export type CaseStudy = {
-  id: "kopis" | "webview" | "admin" | "pivot" | "agent";
+  id:
+    | "ticket-recovery"
+    | "webview-shell"
+    | "admin-policy"
+    | "product-restructure"
+    | "quality-workflow";
   index: string;
   title: string;
   subtitle: string;
   summary: string;
-  tossSignal: string;
+  targetSignal: string;
   problem: string;
   why: string;
   judgment: string;
   implementation: string[];
   result: string[];
+  verification: string[];
   publicBoundary: string;
   tags: string[];
   flow: FlowStep[];
 };
 
+export type BoundaryItem = {
+  id: ProductSurface["id"];
+  index: string;
+  title: string;
+  responsibility: string;
+  owns: string[];
+  doesNotOwn: string;
+};
+
 export type EngineeringMethod = {
   title: string;
-  description: string;
-  evidence: string;
+  problem: string;
+  structure: string;
+  verification: string;
 };
 
 export type AppProject = {
@@ -66,17 +82,34 @@ export type AppProject = {
 export const links = {
   github: "https://github.com/siyeol97",
   resume: "/resume/resume_career_modern_v7.pdf",
+  contact: "mailto:contact-placeholder@example.com",
   sitiAppStore: "https://apps.apple.com/kr/app/id6746325816",
   sitiGooglePlay:
     "https://play.google.com/store/apps/details?id=com.remarkable.siti&pli=1",
   musicDiggingAppStore: "https://apps.apple.com/kr/app/id6759516757",
 };
 
+export const profile = {
+  name: "이름 Placeholder",
+  role: "프론트엔드 개발자 Placeholder",
+  period: "기간 Placeholder",
+  headline:
+    "제품 문제를 화면 구조로 번역하고, 문제 발견부터 검증까지 연결하는 프론트엔드 개발자 Placeholder입니다.",
+  summary:
+    "사용자 웹, 모바일 앱 셸, 내부 운영 도구를 0부터 구축하며 제품 표면 사이의 책임 경계를 정리한 경험을 소개하는 Placeholder 문구입니다.",
+  method: ["Problem", "판단", "구현", "결과", "검증"],
+  links: [
+    { label: "GitHub", href: links.github, kind: "github" },
+    { label: "Resume", href: links.resume, kind: "resume" },
+    { label: "Contact", href: links.contact, kind: "contact" },
+  ] satisfies ProfileLink[],
+};
+
 export const sitiProject: AppProject = {
   title: "SITI",
   subtitle: "대표 제품 한 줄 설명 Placeholder",
   description:
-    "대표 제품의 사용자 화면, 모바일 앱 경험, 운영 도구를 어떤 관점으로 연결했는지 설명하는 Placeholder 문구입니다.",
+    "사용자 웹, 모바일 앱 셸, 운영 도구가 하나의 제품 흐름으로 이어지는 방식을 설명하는 Placeholder 문구입니다.",
   storeLinks: [
     { label: "SITI App Store", href: links.sitiAppStore, icon: "apple" },
     {
@@ -85,45 +118,45 @@ export const sitiProject: AppProject = {
       icon: "google-play",
     },
   ],
-  tags: ["영역 1 Placeholder", "영역 2 Placeholder", "영역 3 Placeholder"],
+  tags: ["user-web Placeholder", "user-app Placeholder", "admin-web Placeholder"],
 };
 
 export const musicDiggingProject: AppProject = {
   title: "52!",
   subtitle: "사이드 프로젝트 한 줄 설명 Placeholder",
   description:
-    "사이드 프로젝트에서 다룬 모바일 경험, 외부 서비스 연동, 네이티브 경계 설계를 요약하는 Placeholder 문구입니다.",
+    "SITI 외부에서 모바일 제품 경험, 외부 서비스 연동, Native/BFF 경계를 다룬 내용을 요약하는 Placeholder 문구입니다.",
   storeLinks: [
     { label: "52! App Store", href: links.musicDiggingAppStore, icon: "apple" },
   ],
-  tags: ["기술 태그 1 Placeholder", "기술 태그 2 Placeholder", "기술 태그 3 Placeholder"],
+  tags: ["모바일 Placeholder", "외부 연동 Placeholder", "경계 설계 Placeholder"],
 };
 
 export const metrics: Metric[] = [
   {
-    label: "활성 지표 Placeholder",
-    value: "00",
-    note: "검토 후 실제 기준과 기간을 입력할 Placeholder입니다.",
+    label: "제품 표면 Placeholder",
+    value: "03",
+    note: "user-web, user-app, admin-web의 책임 범위를 입력할 Placeholder입니다.",
   },
   {
-    label: "사용자 지표 Placeholder",
+    label: "프론트엔드 책임 Placeholder",
     value: "00",
-    note: "검토 후 사용자 규모를 입력할 Placeholder입니다.",
+    note: "검토 후 실제 책임 범위와 기간을 입력할 Placeholder입니다.",
   },
   {
-    label: "핵심 행동 지표 Placeholder",
+    label: "핵심 사용자 흐름 Placeholder",
     value: "00",
-    note: "검토 후 핵심 행동 수치를 입력할 Placeholder입니다.",
+    note: "검토 후 핵심 행동 기준을 입력할 Placeholder입니다.",
   },
   {
-    label: "전환 지표 Placeholder",
+    label: "운영 도구 Placeholder",
     value: "00",
-    note: "검토 후 전환 또는 성공 기준을 입력할 Placeholder입니다.",
+    note: "검토 후 운영 화면과 정책 반영 기준을 입력할 Placeholder입니다.",
   },
   {
-    label: "배포 지표 Placeholder",
+    label: "검증 루프 Placeholder",
     value: "00",
-    note: "검토 후 스토어 또는 배포 성과를 입력할 Placeholder입니다.",
+    note: "검토 후 타입, 빌드, 브라우저, 플랫폼 검증 기준을 입력할 Placeholder입니다.",
   },
 ];
 
@@ -132,67 +165,67 @@ export const productSurfaces: ProductSurface[] = [
     id: "user-web",
     index: "01",
     name: "user-web",
-    role: "사용자 웹의 핵심 역할을 설명하는 제목 Placeholder",
-    stack: "사용자 웹 기술 스택 Placeholder",
+    role: "사용자 웹의 핵심 경험을 담당한 표면 Placeholder",
+    stack: "Next.js · TypeScript · MUI · 상태/데이터 흐름 Placeholder",
     description:
-      "사용자 웹에서 해결한 주요 흐름, 상태 관리, 화면 연결 방식을 요약하는 Placeholder 문구입니다.",
+      "사용자 행동, 화면 상태, 폼 제출, 데이터 갱신을 제품 흐름으로 연결한 내용을 요약하는 Placeholder 문구입니다.",
     responsibilities: [
       "사용자 문제를 화면 흐름으로 전환한 구현 내용 Placeholder",
       "폼 상태, 라우팅, 데이터 갱신 기준을 정리한 내용 Placeholder",
       "모바일 웹과 앱 연동 경계를 관리한 내용 Placeholder",
       "검증 또는 회귀 방지 기준을 정리한 내용 Placeholder",
     ],
-    tossSignal: "지원 공고의 사용자 제품 경험과 연결되는 근거 Placeholder",
+    targetSignal: "사용자 제품 경험을 직접 설계하고 구현한 근거 Placeholder",
   },
   {
     id: "user-app",
     index: "02",
     name: "user-app",
-    role: "모바일 앱 셸의 핵심 역할을 설명하는 제목 Placeholder",
-    stack: "모바일 앱 기술 스택 Placeholder",
+    role: "모바일 앱 셸과 WebView 경계를 담당한 표면 Placeholder",
+    stack: "React Native · WebView · Native Bridge Placeholder",
     description:
-      "웹 화면을 앱 경험으로 제공하기 위해 정의한 이벤트, 라우트, 플랫폼 경계를 요약하는 Placeholder 문구입니다.",
+      "웹 화면을 앱 경험으로 제공하기 위해 이벤트, 라우트, 플랫폼 예외를 정리한 내용을 요약하는 Placeholder 문구입니다.",
     responsibilities: [
       "웹과 앱 사이 이벤트 계약을 정리한 내용 Placeholder",
       "세션, 화면 복귀, Safe Area 등 앱 환경 요소를 다룬 내용 Placeholder",
       "플랫폼별 예외 상황과 fallback을 처리한 내용 Placeholder",
       "스토어 배포 전 검증 기준을 정리한 내용 Placeholder",
     ],
-    tossSignal: "지원 공고의 WebView 또는 앱 내 서비스 경험과 연결되는 근거 Placeholder",
+    targetSignal: "앱 안에서 동작하는 웹 제품의 책임 경계를 다룬 근거 Placeholder",
   },
   {
     id: "admin-web",
     index: "03",
     name: "admin-web",
-    role: "운영 어드민의 핵심 역할을 설명하는 제목 Placeholder",
-    stack: "운영 어드민 기술 스택 Placeholder",
+    role: "운영 어드민과 정책 반영을 담당한 표면 Placeholder",
+    stack: "Next.js · TypeScript · MUI · Form/Data Grid Placeholder",
     description:
-      "운영자가 정책과 데이터를 안전하게 관리하도록 설계한 화면 구조와 검증 흐름을 요약하는 Placeholder 문구입니다.",
+      "운영자가 정책과 데이터를 안전하게 관리하도록 화면 구조와 검증 흐름을 설계한 내용을 요약하는 Placeholder 문구입니다.",
     responsibilities: [
       "운영 정책 입력과 검증 흐름을 구현한 내용 Placeholder",
       "목록, 상세, 검색, 필터 패턴을 정리한 내용 Placeholder",
       "저장 이후 캐시와 화면 갱신 범위를 분리한 내용 Placeholder",
       "운영 실수를 줄이기 위한 UI 기준을 정리한 내용 Placeholder",
     ],
-    tossSignal: "지원 공고의 데스크톱 또는 Internal Product 경험과 연결되는 근거 Placeholder",
+    targetSignal: "운영자용 데스크톱 제품을 구축하고 안정화한 근거 Placeholder",
   },
 ];
 
 export const caseStudies: CaseStudy[] = [
   {
-    id: "kopis",
+    id: "ticket-recovery",
     index: "01",
     title: "사용자 실패 복구 케이스 Placeholder",
     subtitle: "문제 발견부터 복구 가능한 흐름으로 전환한 내용을 입력할 Placeholder",
     summary:
       "외부 데이터 또는 사용자 입력 문제를 제품 흐름 안에서 해결한 과정을 요약하는 Placeholder 문구입니다.",
-    tossSignal: "고객 보이스 기반 문제 해결 근거 Placeholder",
+    targetSignal: "사용자 실패를 제품 안에서 복구한 근거 Placeholder",
     problem:
       "사용자가 특정 단계에서 실패하거나 이탈하던 실제 문제를 입력할 Placeholder입니다.",
     why:
       "이 문제가 사용자 경험, 운영 비용, 제품 신뢰도에 어떤 영향을 줬는지 입력할 Placeholder입니다.",
     judgment:
-      "여러 해결안 중 어떤 기준으로 접근 방식을 선택했는지 입력할 Placeholder입니다.",
+      "수동 문의로 넘기기보다 사용자가 제품 안에서 직접 복구할 수 있는 흐름이 더 적합하다고 판단한 이유를 입력할 Placeholder입니다.",
     implementation: [
       "문제를 재현하고 유형을 분류한 과정 Placeholder",
       "사용자가 직접 복구할 수 있는 UI 흐름 구현 내용 Placeholder",
@@ -204,8 +237,14 @@ export const caseStudies: CaseStudy[] = [
       "실패 지점이 사용자 복구 경로로 전환된 결과 Placeholder",
       "여러 화면 또는 도구 사이의 식별 기준이 정리된 결과 Placeholder",
     ],
+    verification: [
+      "타입 검사 Placeholder",
+      "생성/수정 플로우 회귀 확인 Placeholder",
+      "브라우저 viewport 확인 Placeholder",
+      "운영 도구 반영 확인 Placeholder",
+    ],
     publicBoundary:
-      "공개 가능한 범위와 비공개로 둘 내부 정보를 구분하는 문구 Placeholder입니다.",
+      "실제 데이터, 내부 API, 수치, 정책명은 공개하지 않고 문제 유형과 해결 구조만 추상화한다는 문구 Placeholder입니다.",
     tags: ["문제 발견 Placeholder", "상태 모델 Placeholder", "운영 경계 Placeholder"],
     flow: [
       { label: "문제", detail: "사용자 실패 상황 Placeholder" },
@@ -215,13 +254,13 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    id: "webview",
+    id: "webview-shell",
     index: "02",
     title: "WebView 앱 경험 케이스 Placeholder",
     subtitle: "웹과 앱의 책임 경계를 정리한 내용을 입력할 Placeholder",
     summary:
       "웹 화면을 앱 안에서 안정적으로 제공하기 위해 정의한 계약과 예외 처리를 요약하는 Placeholder 문구입니다.",
-    tossSignal: "앱 내 WebView 서비스 구현 근거 Placeholder",
+    targetSignal: "앱 내 WebView 서비스 구현 근거 Placeholder",
     problem:
       "웹과 앱이 상태를 다르게 해석해 발생한 문제를 입력할 Placeholder입니다.",
     why:
@@ -238,6 +277,12 @@ export const caseStudies: CaseStudy[] = [
       "앱 내 웹 화면의 사용성과 배포 안정성을 높인 결과 Placeholder",
       "웹과 앱 연동을 계약 단위로 관리하게 된 결과 Placeholder",
     ],
+    verification: [
+      "iOS/Android 플랫폼 확인 Placeholder",
+      "WebView route 전환 확인 Placeholder",
+      "뒤로가기/fallback 시나리오 확인 Placeholder",
+      "typecheck/build Placeholder",
+    ],
     publicBoundary:
       "보안 정보와 내부 이벤트 payload를 공개하지 않는 설명 기준 Placeholder입니다.",
     tags: ["WebView Placeholder", "Bridge Placeholder", "Platform Placeholder"],
@@ -249,13 +294,13 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    id: "admin",
+    id: "admin-policy",
     index: "03",
     title: "운영 어드민 케이스 Placeholder",
     subtitle: "운영 정책이 사용자 화면에 반영되는 구조를 입력할 Placeholder",
     summary:
       "내부 운영 도구를 단순 CRUD가 아니라 제품 정책을 다루는 화면으로 설계한 과정을 요약하는 Placeholder 문구입니다.",
-    tossSignal: "데스크톱/Internal Product 구축 근거 Placeholder",
+    targetSignal: "데스크톱/Internal Product 구축 근거 Placeholder",
     problem:
       "운영자가 직접 관리해야 했던 정책 또는 데이터 문제를 입력할 Placeholder입니다.",
     why:
@@ -272,6 +317,12 @@ export const caseStudies: CaseStudy[] = [
       "정책 변경이 사용자 화면에 안정적으로 반영된 결과 Placeholder",
       "운영 도구의 사용성과 변경 안정성이 개선된 결과 Placeholder",
     ],
+    verification: [
+      "저장 후 목록/상세 갱신 확인 Placeholder",
+      "폼 검증 확인 Placeholder",
+      "운영 정책 반영 확인 Placeholder",
+      "build/lint Placeholder",
+    ],
     publicBoundary:
       "실제 관리자 데이터 대신 더미 데이터와 흐름만 보여준다는 설명 Placeholder입니다.",
     tags: ["Admin Placeholder", "Policy Placeholder", "MUI Placeholder"],
@@ -283,13 +334,13 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    id: "pivot",
+    id: "product-restructure",
     index: "04",
     title: "제품 구조 재정의 케이스 Placeholder",
     subtitle: "제품 방향 변경에 맞춰 화면과 상태를 재구성한 내용을 입력할 Placeholder",
     summary:
       "제품 방향이 바뀌었을 때 기존 구현을 어떻게 재정렬했는지 요약하는 Placeholder 문구입니다.",
-    tossSignal: "제품 성장 단계의 구조 재설계 근거 Placeholder",
+    targetSignal: "제품 성장 단계의 구조 재설계 근거 Placeholder",
     problem:
       "제품 방향 또는 핵심 여정이 변경되며 생긴 구조적 문제를 입력할 Placeholder입니다.",
     why:
@@ -306,6 +357,12 @@ export const caseStudies: CaseStudy[] = [
       "제품 방향 변경 이후에도 운영 가능한 화면 구조를 확보한 결과 Placeholder",
       "상태와 라우트 기준이 정리되어 후속 변경 비용을 낮춘 결과 Placeholder",
     ],
+    verification: [
+      "주요 진입점 확인 Placeholder",
+      "라우트 전환 확인 Placeholder",
+      "상태 전이 확인 Placeholder",
+      "운영 확인 기준 Placeholder",
+    ],
     publicBoundary:
       "내부 의사결정 문서와 미공개 로드맵은 제외한다는 설명 Placeholder입니다.",
     tags: ["Product Placeholder", "Route Placeholder", "Ownership Placeholder"],
@@ -317,13 +374,13 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    id: "agent",
+    id: "quality-workflow",
     index: "05",
     title: "프론트엔드 작업 환경 케이스 Placeholder",
     subtitle: "작업 접수부터 검증까지의 개발 흐름을 입력할 Placeholder",
     summary:
       "작업 요청, 영향 범위 판단, 구현, 검증, 알림을 추적 가능한 흐름으로 만든 내용을 요약하는 Placeholder 문구입니다.",
-    tossSignal: "프론트엔드 개발환경 개선 근거 Placeholder",
+    targetSignal: "프론트엔드 개발환경 개선 근거 Placeholder",
     problem:
       "작업 요청과 변경 범위가 섞이며 발생한 병목 또는 리스크를 입력할 Placeholder입니다.",
     why:
@@ -340,6 +397,12 @@ export const caseStudies: CaseStudy[] = [
       "작업 흐름이 추적 가능해진 결과 Placeholder",
       "검증 기준과 리뷰 기록이 남도록 개선된 결과 Placeholder",
     ],
+    verification: [
+      "CI 확인 Placeholder",
+      "리뷰 기록 확인 Placeholder",
+      "배포 전 확인 Placeholder",
+      "알림 흐름 확인 Placeholder",
+    ],
     publicBoundary:
       "민감한 인프라 설정과 토큰은 공개하지 않는다는 설명 Placeholder입니다.",
     tags: ["Workflow Placeholder", "CI Placeholder", "Review Placeholder"],
@@ -352,66 +415,68 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-export const tossFitRows: TossFitRow[] = [
+export const boundaryItems: BoundaryItem[] = [
   {
-    signal: "WebView 경험 Placeholder",
-    tossRequirement: "지원 공고의 앱 내 웹뷰 요구사항 Placeholder",
-    evidence:
-      "user-app과 user-web 사이의 이벤트, 라우트, fallback 계약을 어떻게 관리했는지 입력할 Placeholder입니다.",
+    id: "user-web",
+    index: "01",
+    title: "user-web",
+    responsibility: "사용자 행동과 화면 상태를 제품 흐름으로 연결하는 표면 Placeholder",
+    owns: [
+      "사용자 입력과 상태 전이 Placeholder",
+      "라우트와 화면 진입점 Placeholder",
+      "제출 가드와 데이터 갱신 Placeholder",
+    ],
+    doesNotOwn: "네이티브 권한과 운영 정책 원문은 직접 소유하지 않는다는 설명 Placeholder",
   },
   {
-    signal: "데스크톱 제품 Placeholder",
-    tossRequirement: "지원 공고의 데스크톱 또는 Internal Product 요구사항 Placeholder",
-    evidence:
-      "admin-web에서 운영자가 사용하는 화면과 정책 반영 흐름을 어떻게 설계했는지 입력할 Placeholder입니다.",
+    id: "user-app",
+    index: "02",
+    title: "user-app",
+    responsibility: "웹 화면을 앱 환경 안에서 안정적으로 제공하는 표면 Placeholder",
+    owns: [
+      "WebView shell Placeholder",
+      "Native route와 bridge Placeholder",
+      "플랫폼 fallback Placeholder",
+    ],
+    doesNotOwn: "웹 화면의 세부 비즈니스 상태는 user-web 책임으로 분리한다는 설명 Placeholder",
   },
   {
-    signal: "복잡도 추상화 Placeholder",
-    tossRequirement: "지원 공고의 복잡한 요구사항 추상화 항목 Placeholder",
-    evidence:
-      "외부 데이터, 사용자 입력, 운영 정책을 어떤 기준으로 분해했는지 입력할 Placeholder입니다.",
-  },
-  {
-    signal: "문제 발견 Placeholder",
-    tossRequirement: "지원 공고의 주도적 문제 발견 항목 Placeholder",
-    evidence:
-      "사용자 피드백이나 로그에서 문제를 발견하고 해결안으로 연결한 내용을 입력할 Placeholder입니다.",
-  },
-  {
-    signal: "개발환경 개선 Placeholder",
-    tossRequirement: "지원 공고의 프론트엔드 개발환경 개선 항목 Placeholder",
-    evidence:
-      "작업 접수, 영향 범위 판단, 검증, 리뷰 흐름을 개선한 내용을 입력할 Placeholder입니다.",
-  },
-  {
-    signal: "프론트엔드 기본기 Placeholder",
-    tossRequirement: "지원 공고의 React, TypeScript, Next.js 요구사항 Placeholder",
-    evidence:
-      "실제 프로젝트에서 타입 모델, 상태 관리, 렌더링 구조를 어떻게 다뤘는지 입력할 Placeholder입니다.",
+    id: "admin-web",
+    index: "03",
+    title: "admin-web",
+    responsibility: "운영 입력과 정책 반영을 안전하게 관리하는 표면 Placeholder",
+    owns: [
+      "운영 폼과 검증 Placeholder",
+      "목록/상세/검색/필터 Placeholder",
+      "저장 이후 갱신 범위 Placeholder",
+    ],
+    doesNotOwn: "사용자 화면의 인터랙션 세부 구현은 user-web과 분리한다는 설명 Placeholder",
   },
 ];
 
 export const engineeringMethods: EngineeringMethod[] = [
   {
     title: "Correctness Placeholder",
-    description: "사용자 흐름의 실패 지점을 어떻게 줄였는지 입력할 Placeholder입니다.",
-    evidence: "상태 모델, 라우트, 폼 검증 근거 Placeholder",
+    problem: "사용자 흐름의 실패 지점을 줄여야 했던 문제 Placeholder입니다.",
+    structure: "타입 모델, 상태 전이, 제출 가드, 회귀 확인 기준 Placeholder입니다.",
+    verification: "typecheck/build/browser check Placeholder",
   },
   {
     title: "Operation Placeholder",
-    description: "운영 정책과 사용자 화면 반영 범위를 어떻게 관리했는지 입력할 Placeholder입니다.",
-    evidence: "어드민 화면, 저장 흐름, 캐시 갱신 근거 Placeholder",
+    problem: "운영 정책과 사용자 화면 반영이 어긋날 수 있던 문제 Placeholder입니다.",
+    structure: "admin form, list/detail refresh, validation, ownership boundary Placeholder입니다.",
+    verification: "저장 후 갱신 확인 Placeholder",
   },
   {
     title: "Mobile Boundary Placeholder",
-    description:
-      "웹과 앱의 공유 상태, 앱 전용 상태, 플랫폼 예외를 어떻게 나눴는지 입력할 Placeholder입니다.",
-    evidence: "WebView, native route, bridge 근거 Placeholder",
+    problem: "웹과 앱이 같은 화면을 다르게 해석할 수 있던 문제 Placeholder입니다.",
+    structure: "WebView contract, native route, safe area, fallback Placeholder입니다.",
+    verification: "iOS/Android platform check Placeholder",
   },
   {
     title: "Quality Loop Placeholder",
-    description:
-      "작업 접수부터 검증과 리뷰까지 어떤 품질 루프를 만들었는지 입력할 Placeholder입니다.",
-    evidence: "CI, 리뷰, 알림, 배포 확인 근거 Placeholder",
+    problem: "작업 요청, 구현, 검증, 리뷰가 흩어질 수 있던 문제 Placeholder입니다.",
+    structure: "영향 범위 판단, 승인 기준, CI, 리뷰 기록 Placeholder입니다.",
+    verification: "CI/review/deploy confirmation Placeholder",
   },
 ];

@@ -197,6 +197,25 @@ const theme = createTheme({
     },
   },
   components: {
+    MuiCssBaseline: {
+      styleOverrides: {
+        html: {
+          backgroundColor: "var(--mui-palette-background-screen-general)",
+          color: "var(--mui-palette-text-general)",
+        },
+        body: {
+          backgroundColor: "var(--mui-palette-background-screen-general)",
+          color: "var(--mui-palette-text-general)",
+        },
+        a: {
+          color: "var(--mui-palette-text-general)",
+        },
+        "::selection": {
+          backgroundColor: "var(--mui-palette-text-heavy)",
+          color: "var(--mui-palette-background-screen-general)",
+        },
+      },
+    },
     MuiButtonBase: {
       styleOverrides: {
         root: {

@@ -13,7 +13,7 @@ const pretendard = localFont({
 export const metadata: Metadata = {
   title: "이름 Placeholder | 프론트엔드 포트폴리오",
   description:
-    "지원 포지션, 핵심 프로젝트, 문제 해결 방식을 요약하는 메타 설명 Placeholder",
+    "제품 문제 해결 방식과 프론트엔드 구현 경험을 요약하는 메타 설명 Placeholder",
   openGraph: {
     title: "이름 Placeholder | 프론트엔드 포트폴리오",
     description:

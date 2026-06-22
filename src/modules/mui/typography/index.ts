@@ -350,6 +350,7 @@ export const typographyOptions: ThemeOptions["typography"] = {
 export const typographyComponentOptions: CssVarsThemeOptions["components"] = {
   MuiTypography: {
     defaultProps: {
+      color: "text.general",
       variantMapping: {
         "display1/bold": "h2",
         "display1/medium": "h2",
